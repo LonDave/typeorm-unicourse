@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import type { Relation } from "typeorm";
 import { Course } from "./course.entity.js";
@@ -36,4 +36,12 @@ export class ExamReview {
     })
     @JoinColumn({ name: "courseId" })
     course: Relation<Course>
+
+    // no migration required for RelationId
+    @RelationId((examreview: ExamReview) => examreview.student)
+    readonly studentId: number;
+
+    @RelationId((examreview: ExamReview) => examreview.course)
+    readonly courseId: number;
+
 }
