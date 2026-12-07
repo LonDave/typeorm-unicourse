@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, JoinTable, ManyToOne, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import type { Relation } from "typeorm";
 import { Course } from "./course.entity.js";
@@ -11,7 +11,7 @@ export class ExamReview {
     @PrimaryGeneratedColumn()
     id: number;
 
-    @Column()
+    @Column({ type: "integer" })
     grade: number;
 
     @Column({ type: "text", nullable: true })
@@ -27,13 +27,13 @@ export class ExamReview {
         nullable: false,
         onDelete: "RESTRICT"
     })
-    @JoinTable({ name: "studentId" })
+    @JoinColumn({ name: "studentId" })
     student: Relation<Student>
 
     @ManyToOne(() => Course, (course) => course.courseExams, {
         nullable: false,
         onDelete: "RESTRICT"
     })
-    @JoinTable({ name: "courseId" })
+    @JoinColumn({ name: "courseId" })
     course: Relation<Course>
 }

@@ -1,7 +1,7 @@
 import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import { Department } from "./department.entity.js";
-import { ExamReview } from "./examReviews.entity.js";
+import { ExamReview } from "./examReview.entity.js";
 
 @Entity()
 export class Course {

@@ -21,7 +21,7 @@ export class NormalizeDepartments1796661751721 implements MigrationInterface {
                 { name: "courseId", type: "integer", isPrimary: true }
             ],
             foreignKeys: [
-                { columnNames: ["departmentId"], referencedTableName: "deparment", referencedColumnNames: ["id"], onDelete: "CASCADE", onUpdate: "CASCADE" },
+                { columnNames: ["departmentId"], referencedTableName: "department", referencedColumnNames: ["id"], onDelete: "CASCADE", onUpdate: "CASCADE" },
                 { columnNames: ["courseId"], referencedTableName: "course", referencedColumnNames: ["id"], onDelete: "CASCADE", onUpdate: "CASCADE" },
             ],
             indices: [
