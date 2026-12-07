@@ -40,5 +40,5 @@ export class Course {
             referencedColumnName: "id"
         }
     })
-    attending: Student[]
+    attending: Student[];
 }

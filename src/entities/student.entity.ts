@@ -20,5 +20,5 @@ export class Student {
     createdAt: Date;
 
     @ManyToMany(() => Course, (course) => course.attending)
-    studyPlan: Course[]
+    studyPlan: Course[];
 }
