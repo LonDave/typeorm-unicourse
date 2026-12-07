@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn, VirtualColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import { Department } from "./department.entity.js";
 import { ExamReview } from "./examReview.entity.js";
@@ -30,6 +30,18 @@ export class Course {
 
     @DeleteDateColumn({ type: "date", nullable: true })
     deletedAt: Date | null;
+
+    @VirtualColumn({
+        type: "real",
+        query: (alias) => `
+            SELECT AVG(er."grade")
+            FROM "exam_review" er
+            JOIN "student" s ON s."id" = er."studentId"
+            WHERE er."courseId" = ${alias}."id"
+            AND s."deletedAt" IS NULL
+        `
+    })
+    averageGrade: number | null;
 
     @ManyToMany(() => Student, (student) => student.studyPlan)
     @JoinTable({
