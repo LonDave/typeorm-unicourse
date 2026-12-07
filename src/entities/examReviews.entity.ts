@@ -1,0 +1,39 @@
+import { Check, Column, CreateDateColumn, Entity, JoinTable, ManyToOne, PrimaryGeneratedColumn, Unique, UpdateDateColumn } from "typeorm";
+import { Student } from "./student.entity.js";
+import type { Relation } from "typeorm";
+import { Course } from "./course.entity.js";
+
+@Unique("UQ_review_courses_students", ["student", "course"])
+@Check("CHK_examReviews_score", "typeof(grade) = 'integer' AND grade >= 18 AND grade <=30")
+@Entity()
+export class ExamReview {
+
+    @PrimaryGeneratedColumn()
+    id: number;
+
+    @Column()
+    grade: number;
+
+    @Column({ type: "text", nullable: true })
+    comment: string | null;
+
+    @CreateDateColumn()
+    createdAt: Date;
+
+    @UpdateDateColumn()
+    updatedAt: Date;
+
+    @ManyToOne(() => Student, (student) => student.studentsExams, {
+        nullable: false,
+        onDelete: "RESTRICT"
+    })
+    @JoinTable({ name: "studentId" })
+    student: Relation<Student>
+
+    @ManyToOne(() => Course, (course) => course.courseExams, {
+        nullable: false,
+        onDelete: "RESTRICT"
+    })
+    @JoinTable({ name: "courseId" })
+    course: Relation<Course>
+}

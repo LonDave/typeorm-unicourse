@@ -1,5 +1,6 @@
-import { Column, CreateDateColumn, Entity, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Course } from "./course.entity.js";
+import { ExamReview } from "./examReviews.entity.js";
 
 @Entity()
 export class Student {
@@ -30,4 +31,7 @@ export class Student {
 
     @ManyToMany(() => Course, (course) => course.attending)
     studyPlan: Course[];
+
+    @OneToMany(() => ExamReview, (examreview) => examreview.student)
+    studentsExams: ExamReview[];
 }
