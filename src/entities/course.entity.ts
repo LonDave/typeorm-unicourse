@@ -1,5 +1,6 @@
 import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Student } from "./student.entity.js";
+import { Department } from "./department.entity.js";
 
 @Entity()
 export class Course {
@@ -18,9 +19,6 @@ export class Course {
 
     @Column()
     cfu: number;
-
-    @Column()
-    department: string;
 
     @Column({ type: "varchar", nullable: true })
     syllabus: string | null;
@@ -41,4 +39,7 @@ export class Course {
         }
     })
     attending: Student[];
+
+    @ManyToMany(() => Department, (department) => department.courses)
+    departments: Department[]
 }
