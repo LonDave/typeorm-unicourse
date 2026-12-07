@@ -1,8 +1,9 @@
-import { Check, Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import type { Relation } from "typeorm";
 import { Course } from "./course.entity.js";
 
+@Index("IDX_examReview_course", ["course"])
 @Unique("UQ_review_courses_students", ["student", "course"])
 @Check("CHK_examReviews_score", "typeof(grade) = 'integer' AND grade >= 18 AND grade <=30")
 @Entity()

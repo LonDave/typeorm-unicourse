@@ -1,8 +1,9 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, Index, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import { Department } from "./department.entity.js";
 import { ExamReview } from "./examReview.entity.js";
 
+@Index("IDX_academicYear_title", ["academicYear", "title"])
 @Entity()
 export class Course {
 
