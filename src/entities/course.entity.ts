@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinTable, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import { Department } from "./department.entity.js";
 import { ExamReview } from "./examReview.entity.js";
@@ -27,6 +27,9 @@ export class Course {
     @CreateDateColumn()
     createdAt: Date;
 
+    @DeleteDateColumn({ type: "date", nullable: true })
+    deletedAt: Date | null;
+
     @ManyToMany(() => Student, (student) => student.studyPlan)
     @JoinTable({
         name: "student_courses_course",
@@ -44,7 +47,7 @@ export class Course {
     @ManyToMany(() => Department, (department) => department.courses)
     departments: Department[];
 
-    
+
     @OneToMany(() => ExamReview, (examreview) => examreview.course)
     courseExams: ExamReview[];
 }

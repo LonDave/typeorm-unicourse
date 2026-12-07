@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, ManyToMany, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Course } from "./course.entity.js";
 import { ExamReview } from "./examReview.entity.js";
 
@@ -23,11 +23,14 @@ export class Student {
     @Column({ type: "varchar", length: 255, nullable: true })
     bio: string | null;
 
+    @Column({ default: true })
+    isActive: boolean;
+
     @CreateDateColumn()
     createdAt: Date;
 
-    @Column({ default: true })
-    isActive: boolean;
+    @DeleteDateColumn({ type: "date", nullable: true })
+    deletedAt: Date | null;
 
     @ManyToMany(() => Course, (course) => course.attending)
     studyPlan: Course[];
