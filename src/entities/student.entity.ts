@@ -10,6 +10,12 @@ export class Student {
     @Column({ unique: true })
     matricola: string;
 
+    @Column({ type: "varchar", nullable: true })
+    firstName: string | null
+
+    @Column({ type: "varchar", nullable: true })
+    lastName: string | null
+
     @Column({ unique: true })
     email: string;
 
@@ -18,6 +24,9 @@ export class Student {
 
     @CreateDateColumn()
     createdAt: Date;
+
+    @Column({ default: true })
+    isActive: boolean;
 
     @ManyToMany(() => Course, (course) => course.attending)
     studyPlan: Course[];
