@@ -1,4 +1,4 @@
-import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, Entity, Index, JoinColumn, ManyToOne, PrimaryGeneratedColumn, RelationId, Unique, UpdateDateColumn, VersionColumn } from "typeorm";
 import { Student } from "./student.entity.js";
 import type { Relation } from "typeorm";
 import { Course } from "./course.entity.js";
@@ -23,6 +23,9 @@ export class ExamReview {
 
     @UpdateDateColumn()
     updatedAt: Date;
+
+    @VersionColumn()
+    verision: number;
 
     @ManyToOne(() => Student, (student) => student.studentsExams, {
         nullable: false,
