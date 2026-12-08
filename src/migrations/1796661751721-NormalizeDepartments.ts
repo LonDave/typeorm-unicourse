@@ -1,4 +1,4 @@
-import { MigrationInterface, QueryRunner, Table, TableColumn } from "typeorm";
+import { MigrationInterface, QueryRunner, Table } from "typeorm";
 
 export class NormalizeDepartments1796661751721 implements MigrationInterface {
 
@@ -55,41 +55,27 @@ export class NormalizeDepartments1796661751721 implements MigrationInterface {
 
     public async down(queryRunner: QueryRunner): Promise<void> {
 
-        // aggiunge la colonna "department" alla tabella "course"
-        await queryRunner.addColumn("course", new TableColumn({
-            name: "department",
-            type: "varchar",
-            isNullable: true,
-        }));
+    // aggiunge la colonna senza ricreare la tabella "course":
+    // niente DROP TABLE, quindi niente cascade sulle tabelle ponte
+    await queryRunner.query(`
+        ALTER TABLE "course" 
+        ADD COLUMN "department" varchar NOT NULL DEFAULT ''
+    `);
 
-        // ripristina la colonna testuale "department" nella tabella "course" recuperando il nome 
-        // del primo dipartimento associato tramite la tabella pivot (o stringa vuota se assente)
-        await queryRunner.query(`
-            UPDATE "course" SET "department" = COALESCE((
-            SELECT d."name" FROM "department" d
-            JOIN "course_departments_department" cd ON
-            cd."departmentId" = d."id"
-            WHERE cd."courseId" = "course"."id"
-            LIMIT 1
-            ), '')
-        `);
+    // ripristina il nome del (primo) dipartimento associato a ogni corso
+    await queryRunner.query(`
+        UPDATE "course" SET "department" = COALESCE((
+        SELECT d."name" FROM "department" d
+        JOIN "course_departments_department" cd ON
+        cd."departmentId" = d."id"
+        WHERE cd."courseId" = "course"."id"
+        LIMIT 1
+        ), '')
+    `);
 
-        // prende la tabella "course"
-        const course = await queryRunner.getTable("course");
-        
-        // trova la vecchia colonna
-        const oldCol = course!.findColumnByName("department")!;
-        
-        // cambia la vecchia colonna della tabella "course" aggiornandola
-        await queryRunner.changeColumn("course", oldCol, new TableColumn({
-            name: "department",
-            type: "varchar",
-            isNullable: false,
-        }));
-
-        // droppa le tabelle create nel up
-        await queryRunner.dropTable("course_departments_department");
-        await queryRunner.dropTable("department");
-    }
+    // droppa le tabelle create nel up
+    await queryRunner.dropTable("course_departments_department");
+    await queryRunner.dropTable("department");
+}
 
 }
